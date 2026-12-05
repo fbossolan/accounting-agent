@@ -1,19 +1,12 @@
-import os
-from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
-
-load_dotenv(override=True)
-BASE_URL = "https://openrouter.ai/api/v1"
-MODEL = "openrouter/free"
-
-api_key = os.getenv("OPENROUTER_API_KEY")
+from accounting_agent.config import API_KEY, BASE_URL, MODEL
 
 
 def set_llm():
     llm = ChatOpenAI(
         model=MODEL,
-        api_key=api_key,
+        api_key=API_KEY,
         base_url=BASE_URL,
         max_retries=5,
         timeout=120,
