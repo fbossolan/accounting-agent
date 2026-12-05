@@ -10,6 +10,10 @@ dependencies = [
     "pandas>=3.1.1",
 ]
 
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["accounting_agent*"]
+
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
